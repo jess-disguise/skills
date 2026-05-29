@@ -12,16 +12,20 @@ Default issue types: **`Bug`** for the `bug` category role, **`Story`** for
 
 - **Create an issue**: `createJiraIssue` with `cloudId={{CLOUD_ID}}`,
   `projectKey={{PROJECT_KEY}}`, `issueTypeName` (`Bug` or `Story` — see the
-  category note below), `summary`, and `description`.
+  category note below), `summary`, and `description`. To apply triage labels at
+  creation (e.g. publishing straight to `ready-for-agent`), pass them in the same
+  call via `additional_fields`, e.g. `{"labels": ["ready-for-agent"]}` — no
+  follow-up edit needed.
 - **Read an issue**: `getJiraIssue` with the issue key (e.g. `{{PROJECT_KEY}}-123`).
   Comments come back on the issue; request them if the tool supports a flag.
 - **List issues**: `searchJiraIssuesUsingJql` with a JQL string, e.g.
   `project = {{PROJECT_KEY}} AND labels = "ready-for-agent" ORDER BY created ASC`.
 - **Comment on an issue**: `addCommentToJiraIssue`. Write the body in plain
   Markdown / prose — do **not** use Jira wiki markup (`{code}`, `h1.`, `*bold*`).
-- **Apply / remove labels (triage state)**: Jira has **no atomic add/remove-label**
-  operation — the `labels` field is set wholesale. So this is a
-  **read-modify-write**:
+- **Apply / remove labels (triage state)**: when changing labels on an issue that
+  **already exists**, Jira has **no atomic add/remove-label** operation — the
+  `labels` field is set wholesale. So this is a **read-modify-write** (to set a
+  label at creation instead, use `additional_fields` — see *Create* above):
   1. `getJiraIssue` to read the current `labels` array.
   2. Compute the new set (add or drop the triage-state label from
      `triage-labels.md`).
