@@ -6,9 +6,25 @@ MIT `LICENSE` are Matt's work — see `LICENSE` (© Matt Pocock). This fork exis
 to add local customizations (e.g. Jira issue-tracker support) while staying in
 sync with upstream.
 
-The only intentional divergence from upstream's `.claude-plugin/plugin.json` is
-the plugin `name` (`mattpocock-skills` → `engineering-skills`); the `skills`
-array is kept identical so upstream merges stay clean.
+## Intentional divergences from upstream
+
+These are the deliberate changes this fork carries. Everything else tracks
+upstream, so merges stay clean and conflicts are confined to the files below.
+
+1. **Plugin name** — `.claude-plugin/plugin.json` renames the plugin
+   `mattpocock-skills` → `engineering-skills`. The `skills` array is identical to
+   upstream.
+2. **Jira issue tracker** — first-class Jira support added to the
+   `setup-matt-pocock-skills` skill. Touched files:
+   - `skills/engineering/setup-matt-pocock-skills/issue-tracker-jira.md` (new seed
+     template, Atlassian-MCP based)
+   - `skills/engineering/setup-matt-pocock-skills/SKILL.md` (offers Jira; records
+     site/cloudId + project key)
+   - `.out-of-scope/mainstream-issue-trackers-only.md` and `CONTEXT.md` (note Jira
+     as a supported tracker)
+
+   The consumer skills (`to-issues`, `triage`, `to-prd`) are config-driven and
+   unchanged, so they pick up Jira with no edits.
 
 ## Syncing with upstream
 

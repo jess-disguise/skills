@@ -4,12 +4,18 @@
 
 ## Why this is out of scope
 
-Every issue-tracker backend hard-codes a CLI shape into the skills (commands, flags, output parsing). Each new backend is permanent maintenance surface — it has to keep working as the tool's CLI evolves, and it has to keep being tested against `/to-prd`, `/to-issues`, `/triage`, and friends. That cost is only worth paying for trackers a meaningful fraction of users actually have.
+Every issue-tracker backend hard-codes an integration shape into the skills (commands, flags, output parsing). Each new backend is permanent maintenance surface — it has to keep working as the tool evolves, and it has to keep being tested against `/to-prd`, `/to-issues`, `/triage`, and friends. That cost is only worth paying for trackers a meaningful fraction of users actually have.
 
 "Mainstream" is a judgment call, not a numeric bar:
 
-- GitHub, GitLab, and Backlog.md are the kind of tools we'd consider mainstream — broadly known, widely used, well past the experimental phase.
+- GitHub, GitLab, Jira, and Backlog.md are the kind of tools we'd consider mainstream — broadly known, widely used, well past the experimental phase.
 - A brand-new agent-focused tool with a few hundred GitHub stars is not, no matter how interesting the design.
+
+> **Fork note (jess-disguise):** This fork adds **Jira** as a first-class
+> backend. It's mainstream by the test above, and it carries less maintenance
+> surface than the CLI backends: it drives Jira through the **Atlassian MCP**, so
+> there's no CLI shape to hard-code or chase as a tool's flags evolve. See
+> `skills/engineering/setup-matt-pocock-skills/issue-tracker-jira.md`.
 
 Stars, age, and download counts are useful signals when making the call but none of them is the rule. The rule is: would a typical engineer recognise this tool and have plausibly chosen it for their team?
 
