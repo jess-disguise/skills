@@ -4,11 +4,11 @@
 
 ## Why this is out of scope
 
-Every issue-tracker backend hard-codes an integration shape into the skills (commands, flags, output parsing). Each new backend is permanent maintenance surface — it has to keep working as the tool evolves, and it has to keep being tested against `/to-prd`, `/to-issues`, `/triage`, and friends. That cost is only worth paying for trackers a meaningful fraction of users actually have.
+Every issue-tracker backend hard-codes an integration shape into the skills (commands, flags, output parsing). Each new backend is permanent maintenance surface, because it has to keep working as the tool evolves, and it has to keep being tested against `/to-spec`, `/to-tickets`, `/triage`, and friends. That cost is only worth paying for trackers a meaningful fraction of users actually have.
 
 "Mainstream" is a judgment call, not a numeric bar:
 
-- GitHub, GitLab, Jira, and Backlog.md are the kind of tools we'd consider mainstream — broadly known, widely used, well past the experimental phase.
+- GitHub, GitLab, Jira, and Backlog.md are the kind of tools we'd consider mainstream: broadly known, widely used, well past the experimental phase.
 - A brand-new agent-focused tool with a few hundred GitHub stars is not, no matter how interesting the design.
 
 > **Fork note (jess-disguise):** This fork adds **Jira** as a first-class
@@ -28,4 +28,4 @@ Neither requires the core skills to know about the specific tool.
 
 ## Prior requests
 
-- #99 — "Add dex as an issue tracker backend" (dex was ~3 months old and ~300 stars at the time of the request)
+- #99: "Add dex as an issue tracker backend" (dex was ~3 months old and ~300 stars at the time of the request)
