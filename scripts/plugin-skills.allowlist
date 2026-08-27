@@ -1,0 +1,63 @@
+# Which promoted skills this fork ships in .claude-plugin/plugin.json.
+#
+# This is a full ledger: every skill under skills/engineering/ and
+# skills/productivity/ must appear in exactly one section. A skill in neither is
+# an error, so a newly graduated upstream skill becomes a decision you make
+# rather than one that happens silently.
+#
+# Regenerate the manifest from this file with:
+#   node scripts/apply-skill-allowlist.mjs
+#
+# See FORK.md for why this fork ships a subset.
+
+[kept]
+
+# Config seeder. Carries this fork's Jira integration. Four of the skills below
+# tell the user to run it when docs/agents/*.md is missing, so it is not optional.
+./skills/engineering/setup-matt-pocock-skills
+
+# Build chain: spec -> tickets -> implement -> tdd -> review.
+./skills/engineering/to-spec
+./skills/engineering/to-tickets
+./skills/engineering/implement
+./skills/engineering/tdd
+./skills/engineering/codebase-design
+./skills/engineering/code-review
+
+# Triage and architecture.
+./skills/engineering/triage
+./skills/engineering/improve-codebase-architecture
+./skills/engineering/diagnosing-bugs
+
+# Grilling engine, plus the two user-typed aliases that call into it. Both
+# aliases are empty shells without grilling and domain-modeling.
+./skills/engineering/domain-modeling
+./skills/engineering/grill-with-docs
+./skills/productivity/grilling
+./skills/productivity/grill-me
+
+# Standalone.
+./skills/productivity/handoff
+
+[dropped]
+
+# Router. It names every other skill, so any subset makes it lie, and upstream
+# revises it often. Cheaper to drop than to maintain a diverging copy.
+./skills/engineering/ask-matt
+
+# Discovery flow. Not in use, and the heaviest cluster: wayfinder alone pulls in
+# research, prototype, grilling, domain-modeling and the setup templates.
+./skills/engineering/wayfinder
+./skills/engineering/research
+./skills/engineering/prototype
+
+# Standalone utilities we do not use.
+./skills/engineering/resolving-merge-conflicts
+./skills/engineering/wizard
+./skills/productivity/wait-what
+
+# Authoring and explanation skills. Overlap broadcast-skills'
+# disguise-docs-generator.
+./skills/productivity/teach
+./skills/productivity/writing-for-agents
+./skills/productivity/to-questionnaire
