@@ -27,6 +27,7 @@ upstream, so merges stay clean and conflicts are confined to the files below.
    but recurring conflicts for documentation the team reads on aihero.dev anyway.
    So upstream's `CLAUDE.md` rule that every promoted skill has a `plugin.json`
    entry is knowingly false here.
+
 2. **Jira issue tracker**: first-class Jira support added to the
    `setup-matt-pocock-skills` skill. Touched files:
    - `skills/engineering/setup-matt-pocock-skills/issue-tracker-jira.md` (new seed
@@ -36,7 +37,7 @@ upstream, so merges stay clean and conflicts are confined to the files below.
    - `.out-of-scope/mainstream-issue-trackers-only.md` and `CONTEXT.md` (note Jira
      as a supported tracker)
 
-   The consumer skills (`to-issues`, `triage`, `to-prd`) are config-driven and
+   The consumer skills (`to-tickets`, `triage`, `to-spec`) are config-driven and
    unchanged, so they pick up Jira with no edits.
 
 ## Syncing with upstream
